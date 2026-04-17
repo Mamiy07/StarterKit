@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Next.js Starter Kit
 
-## Getting Started
+Production-ready starter with auth, database, and UI pre-configured.
 
-First, run the development server:
+---
+
+## ✨ Tech Stack
+
+- Next.js 16
+- React 19
+- Tailwind CSS 4
+- NextAuth (Google + GitHub)
+- Prisma ORM
+- shadcn/ui
+- TypeScript
+
+---
+
+## ⚡ Features
+
+- 🔐 Google & GitHub Authentication
+- 🧠 Prisma + Database setup
+- 🛡️ Middleware ready
+- 🎨 UI components pre-configured
+- 🌙 Dark mode support
+
+---
+
+## 🛠️ Setup
+
+### 1. Clone
+
+```bash
+git clone https://github.com/your-username/starterkit.git
+cd starterkit
+```
+
+### 2. Install
+
+```bash
+npm install
+```
+
+### 3. Environment Variables
+
+Create `.env` in root:
+
+```env
+DATABASE_URL="your_database_url"
+
+NEXTAUTH_SECRET="your_secret"
+NEXTAUTH_URL="http://localhost:3000"
+
+GOOGLE_CLIENT_ID="your_google_client_id"
+GOOGLE_CLIENT_SECRET="your_google_client_secret"
+
+GITHUB_ID="your_github_client_id"
+GITHUB_SECRET="your_github_client_secret"
+```
+
+---
+
+## 🔑 OAuth Setup
+
+### Google
+
+- Create a project in [Google Cloud Console](https://console.cloud.google.com)
+- Create OAuth credentials
+- Add redirect URL:
+
+```
+http://localhost:3000/api/auth/callback/google
+```
+
+### GitHub
+
+- Go to [GitHub Developer Settings](https://github.com/settings/developers)
+- Create an OAuth App
+- Add callback URL:
+
+```
+http://localhost:3000/api/auth/callback/github
+```
+
+---
+
+## 🧬 Prisma
+
+```bash
+npx prisma generate
+npx prisma migrate dev
+```
+
+Optional — open Prisma Studio:
+
+```bash
+npx prisma studio
+```
+
+---
+
+## ▶️ Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App: [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Structure
 
-## Learn More
+```
+/app
+/components
+/lib
+/prisma
+/public
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📜 Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev       # Start dev server
+npm run build     # Build for production
+npm run start     # Start production server
+npm run lint      # Run ESLint
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Set all env vars on your hosting platform
+2. Update `NEXTAUTH_URL`:
+
+```env
+NEXTAUTH_URL="https://your-domain.com"
+```
+
+3. Run migrations:
+
+```bash
+npx prisma migrate deploy
+```
+
+---
+
+## 📄 License
+
+MIT
